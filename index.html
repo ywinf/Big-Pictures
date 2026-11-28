@@ -12,8 +12,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yingtao Wang | Engineering Leadership · EOS · Big Pictures</title>
-  <meta name="description" content="Engineering leadership portfolio by Yingtao Wang: EOS Engineering Operating System, AI-enabled engineering, software platforms, systems architecture and industry-recognized Big Pictures." />
+  <title>Yingtao Wang | DVE V2 · EOS · Engineering Leadership · Big Pictures</title>
+  <meta name="description" content="Yingtao Wang’s engineering portfolio: Digital Vehicle Emulator V2, EOS Engineering Operating System, Mini-ADAS, software platforms, systems architecture and Big Pictures." />
   <style>
     :root {
       --bg: #0b0f14;
@@ -452,8 +452,10 @@
     .eos-card p { margin:0; font-size:14px; }
     .eos-proof-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 22px;
+      max-width: 760px;
+      margin: 0 auto;
     }
     .eos-proof {
       padding: 22px;
@@ -471,6 +473,40 @@
       background: #0f141b;
     }
     .eos-proof-media img, .eos-proof-media video { width:100%; height:auto; display:block; }
+    /* DVE V2 preview uses the existing release landscape artwork as a background. */
+    .dve-preview {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #07111f;
+      background-image: url("assets/DVE-landscape.png");
+      background-position: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+      transition: transform .25s ease;
+    }
+    .dve-preview:hover { transform: scale(1.015); }
+    .dve-preview:focus-visible { outline: 3px solid var(--accent-2); outline-offset: -4px; }
+
+    /* Standalone, full-width project sections appear in strict vertical order. */
+    .project-section { margin: 0 0 40px; scroll-margin-top: 20px; }
+    .project-section:last-of-type { margin-bottom: 76px; }
+    .project-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 30px;
+      padding: 30px;
+    }
+    .project-copy { min-width: 0; }
+    .project-card h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 16px; }
+    .project-card .project-media { margin-top: 0; min-width: 0; }
+    .project-card .project-media video { width: 100%; height: auto; display: block; }
+    .project-card-dve {
+      border-color: rgba(77,163,255,.35);
+      background: linear-gradient(120deg, rgba(77,163,255,.12), rgba(255,255,255,.035));
+    }
+
     .bridge {
       margin: 28px 0 0;
       padding: 24px 26px;
@@ -507,6 +543,7 @@
       .nav { align-items: flex-start; border-radius: 22px; }
       .nav-links { display: none; }
       .stats, .impact-grid, .eos-grid, .eos-proof-grid { grid-template-columns: 1fr; }
+      .project-card { grid-template-columns: minmax(0, 1fr); }
       .highlight-media a { width: 100%; }
     }
 
@@ -514,6 +551,7 @@
       .hero-inner { padding: 22px 18px 54px; }
       main { padding: 48px 18px; }
       .card, .highlight-inner { padding: 22px; }
+      .project-card { padding: 22px; }
       .picture { padding: 16px; gap: 18px; }
       .picture-media a, .preview-video { min-height: 210px; }
       .section-head { display: block; }
@@ -529,6 +567,7 @@
         <div class="nav-links">
           <a href="#about">About</a>
           <a href="#eos">EOS</a>
+          <a href="#dve">DVE V2</a>
           <a href="#pictures">Big Pictures</a>
           <a href="https://github.com/yingtaowangde/Big-Pictures" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
@@ -627,10 +666,64 @@
           </div>
           <a class="btn" href="https://github.com/yingtaowangde/Big-Pictures/tree/main/EOS" target="_blank" rel="noopener">Explore EOS Big Pictures</a>
         </article>
-        <article class="eos-proof">
-          <h3>BCM Emulator V1.0 — Live Engineering Platform</h3>
+      </div>
+      <div class="bridge">
+        <h3>Big Pictures were the beginning. EOS is the next step.</h3>
+        <p>Big Pictures create a shared mental model. EOS turns structured engineering knowledge into reusable engineering capability — so human engineering teams and AI engineering teams can strengthen each other through one consistent methodology.</p>
+      </div>
+    </section>
+
+    <!-- DVE V2 is a standalone section between EOS and Mini-ADAS. -->
+    <section id="dve" class="project-section" aria-labelledby="dve-heading">
+      <article class="eos-proof project-card project-card-dve">
+        <div class="project-copy">
+          <div class="eos-kicker">Digital Vehicle Emulator · Release V2</div>
+          <h2 id="dve-heading">Digital Vehicle Emulator V2 — Unified Vehicle Engineering</h2>
+          <p>Explore a browser-based digital vehicle that connects driving behavior, electrical power, E/E architecture, diagnostics and Functional Safety in one interactive engineering workspace. Run scenarios, inject faults, follow events through the Timeline and investigate system recovery — from the vehicle view to its underlying services.</p>
+          <div class="tag-row">
+            <span class="tag">Live Digital Twin</span>
+            <span class="tag">Driving Lab &amp; Scenarios</span>
+            <span class="tag">Safety-First Engineering</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary" href="https://digital-vehicle-emulator.netlify.app/" target="_blank" rel="noopener noreferrer">Try Live App</a>
+            <a class="btn" href="https://github.com/yingtaowangde/Big-Pictures/tree/main/Automotive/Digital_Vehicle_Emulator" target="_blank" rel="noopener noreferrer">Documentation</a>
+          </div>
+        </div>
+        <div class="eos-proof-media project-media">
+          <a class="dve-preview" href="https://digital-vehicle-emulator.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the live Digital Vehicle Emulator V2 application"></a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Mini-ADAS follows DVE. Existing content and video preserved. -->
+    <section id="mini-adas" class="project-section" aria-labelledby="mini-adas-heading">
+      <article class="eos-proof project-card">
+        <div class="project-copy">
+          <h2 id="mini-adas-heading">Mini-ADAS — Camera-Only Perception &amp; Risk Assessment</h2>
+          <p>An experimental, safety-first ADAS prototype using road video alone: object detection, lane estimation, object tracking and estimated time-to-collision (TTC). Built with Python, OpenCV and YOLO — without radar, LiDAR or vehicle CAN data. Research demonstration, not a production safety system.</p>
+          <div class="tag-row">
+            <span class="tag">Computer Vision</span>
+            <span class="tag">Object Tracking</span>
+            <span class="tag">TTC / Safety-First</span>
+          </div>
+          <a class="btn" href="https://github.com/yingtaowangde/Big-Pictures/blob/main/Automotive/mini_ADAS/street_video2_detected.mp4" target="_blank" rel="noopener">Open Video on GitHub</a>
+        </div>
+        <div class="eos-proof-media project-media">
+          <video controls preload="metadata" playsinline aria-label="Mini-ADAS perception and risk assessment demonstration">
+            <source src="Automotive/mini_ADAS/street_video2_detected.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </article>
+    </section>
+
+    <!-- BCM V1 remains intact, directly after Mini-ADAS. -->
+    <section id="bcm" class="project-section" aria-labelledby="bcm-heading">
+      <article class="eos-proof project-card">
+        <div class="project-copy">
+          <h2 id="bcm-heading">BCM Emulator V1.0 — Live Engineering Platform</h2>
           <p>An executable Software-Defined Vehicle reference platform built with EOS: distributed body-control functions, service-oriented runtime, diagnostics, Functional Safety supervision, fault injection, degradation, Safe State and recovery.</p>
-          <div class="eos-proof-media"><video controls preload="metadata" poster="assets/eos/bcm-big-picture.png"><source src="assets/eos/bcm-emulator-demo.mp4" type="video/mp4" />Your browser does not support the video tag.</video></div>
           <div class="tag-row">
             <span class="tag">Live App</span>
             <span class="tag">Quick Start</span>
@@ -640,29 +733,11 @@
             <a class="btn primary" href="https://bcm-emulator.netlify.app/" target="_blank" rel="noopener">Try Live App</a>
             <a class="btn" href="https://github.com/yingtaowangde/Big-Pictures/tree/main/Automotive/BCM%20Emulator" target="_blank" rel="noopener">Documentation</a>
           </div>
-        </article>
-        <article class="eos-proof" id="mini-adas">
-          <h3>Mini-ADAS — Camera-Only Perception &amp; Risk Assessment</h3>
-          <p>An experimental, safety-first ADAS prototype using road video alone: object detection, lane estimation, object tracking and estimated time-to-collision (TTC). Built with Python, OpenCV and YOLO — without radar, LiDAR or vehicle CAN data. Research demonstration, not a production safety system.</p>
-          <div class="eos-proof-media">
-            <video controls preload="metadata" playsinline aria-label="Mini-ADAS perception and risk assessment demonstration">
-              <source src="Automotive/mini_ADAS/street_video2_detected.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-          </div>
-          <div class="tag-row">
-            <span class="tag">Computer Vision</span>
-            <span class="tag">Object Tracking</span>
-            <span class="tag">TTC / Safety-First</span>
-          </div>
-          <a class="btn" href="https://github.com/yingtaowangde/Big-Pictures/blob/main/Automotive/mini_ADAS/street_video2_detected.mp4" target="_blank" rel="noopener">Open Video on GitHub</a>
-        </article>
-      </div>
-
-      <div class="bridge">
-        <h3>Big Pictures were the beginning. EOS is the next step.</h3>
-        <p>Big Pictures create a shared mental model. EOS turns structured engineering knowledge into reusable engineering capability — so human engineering teams and AI engineering teams can strengthen each other through one consistent methodology.</p>
-      </div>
+        </div>
+        <div class="eos-proof-media project-media">
+          <video controls preload="metadata" poster="assets/eos/bcm-big-picture.png"><source src="assets/eos/bcm-emulator-demo.mp4" type="video/mp4" />Your browser does not support the video tag.</video>
+        </div>
+      </article>
     </section>
 
     <section id="highlight" class="highlight" aria-label="Industry recognition highlight">
